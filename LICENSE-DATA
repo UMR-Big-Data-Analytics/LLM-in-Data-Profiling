@@ -1,0 +1,7 @@
+The recorded answers and scores in results/, the designed schemas in data/designed/, the sample lists and the prompts are
+licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Not covered are the schemas in data/schemapile.jsonl.gz and data/encoder-training.jsonl.gz. They come from SchemaPile
+(CC BY 4.0) and keep the license of their source repository, which each record names together with its URL. Files that
+data/rebuild.py downloads keep the terms of their repositories. See THIRD_PARTY.md.

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+title: "Genuineness Scoring for Dependency Discovery: How can Language Models Support your Data Profiling?"
+type: software
+authors:
+  - family-names: Seeger
+    given-names: Marcian
+    affiliation: Philipps-Universität Marburg
+  - family-names: Papenbrock
+    given-names: Thorsten
+    affiliation: Philipps-Universität Marburg
+license: MIT
+repository-code: "https://github.com/UMR-Big-Data-Analytics/LLM-in-Data-Profiling"
