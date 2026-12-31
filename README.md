@@ -25,7 +25,6 @@ pip install matplotlib && python plots.py
 | Figure 4, complete IND discovery | `python reproduce.py figure4` | 1 min | `guide/ind-complete` |
 | Table 5, ranking | `python reproduce.py table5` | 10 s | `rank/` |
 | Figure 5, summary | uses the values of Tables 2, 4 and 5 | | |
-| 95 % intervals of Section 7 | `python reproduce.py intervals` | 10 s | `rank/` |
 
 All 250 values match. Six of them are marked `ok (rounding)`: the paper rounded an already rounded number, so its last digit is 0.1 higher than direct rounding gives (for example 21.6 instead of 21.5 for the LLM with statistics on MEPS).
 
