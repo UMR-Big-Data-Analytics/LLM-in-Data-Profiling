@@ -85,7 +85,6 @@ Some schemas belong to several samples.
 * The trained Encoder weights (five models of 1.6 GB each). Their scores are recorded, and the training script is included.
 * Implementations of the other baselines: Key Classifier, FD Classifier, ML-FK, Auto-Relate, RFI'+ and µ+. Their rankings or scores are recorded.
 * The relations of Parciak et al., *crash-50k* and MEPS. [THIRD_PARTY.md](THIRD_PARTY.md) says where to get them.
-* Side experiments that the paper mentions only in the text, such as other LLMs, runtimes and recognition tests.
 
 ## Structure
 
