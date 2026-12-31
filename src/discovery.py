@@ -8,12 +8,13 @@ def _bits(mask):
         mask ^= low
 
 
-def complete_discovery(unit, order, llm_rounds=(), batch=10):
+def complete_discovery(unit, order, llm_rounds=(), batch=10, own=None):
     """Check ten INDs per round and skip every candidate whose validity already follows, until none remain.
 
     unit        candidates 'a>b' (attribute a is included in attribute b) and the flags valid and declared
     order       candidate numbers, most promising first
     llm_rounds  the LLM's suggestions for the first rounds; `order` fills unused positions and takes over afterwards
+    own         optional list that receives, per LLM round, the positions filled by the LLM and in total
     Returns one tuple per round: (checks so far, valid INDs known, declared FKs known).
 
     Two inferences are used: a<=b and b<=c imply a<=c, and a<=b together with a</=c implies b</=c.
@@ -36,11 +37,14 @@ def complete_discovery(unit, order, llm_rounds=(), batch=10):
             for i in llm_rounds[r] or []:
                 if i >= 0 and not known[i] and i not in chosen and len(chosen) < batch:
                     chosen.append(i)
+            filled = len(chosen)
             for i in order:
                 if len(chosen) >= batch:
                     break
                 if not known[i] and i not in chosen:
                     chosen.append(i)
+            if own is not None:
+                own.append((filled, len(chosen)))
         else:
             for i in rest:
                 if not known[i]:

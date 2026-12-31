@@ -49,3 +49,22 @@ Every file in `recorded/` is a gzipped JSON Lines file with one object per schem
 | `llm_rankings` | the LLM's first 20 candidates in four repetitions; `null` is an unreadable answer |
 
 `+keys` marks methods that see the declared keys.
+
+## `side/` (numbers in the text)
+
+One object per schema or relation, with the units of `recorded/`. The values are recall from 0 to 1 unless noted otherwise. They come from the same evaluation as the tables, but the answers behind them are not included.
+
+| File | Section | Content |
+|---|---|---|
+| `fk-models` | 4.1, 5.1 | other LLMs, one value per repetition, with the mean `[input, output]` tokens; `gpt_6_luna` ran on 149 SchemaPile schemas and counts unary FKs, `gpt_6_luna_more_text` adds other SQL statements of the file, `llm_without_relation_names` hides the relation names; `dm` (Gemini Decision 2) and `jev` ran on 60 schemas |
+| `fk-names` | 5.1 | original and abbreviated names; the Encoder values are means over two training seeds |
+| `fk-prompts` | 5.1 | prompt variants |
+| `fk-no-keys` | 5.1 | proposing without declared keys; `encoder_with_proposed_keys` uses the keys proposed by the Key Classifier, `llm_with_proposed_keys` those proposed by the LLM |
+| `fk-ranked-list` | 5.1 | unary FKs among the first k, with k = number of declared FKs (`declared`) or ten (`ten`) |
+| `fk-pipeline` | 5.1 | our schema-only version of LLM-FK: recall, precision for unary FKs, tokens per schema |
+| `ucc-order-propose`, `ucc-order-rank` | 5.2, 7.2 | original and shuffled attributes; for ranking, 1 if the declared primary key is first |
+| `fd-data` | 5.3 | FDs proposed with statistics and records |
+| `ind-check` | 4.2, 5.1, 5.4 | records, declared and reachable FKs, and the LLM's proposals checked on the records, per repetition |
+| `ucc-check` | 5.4 | primary keys that the LLM proposes in three runs, and how many are unique |
+| `ind-ranking` | 5.1, 7.1 | the LLM with one IND per request, and ML-FK and HOPF on generated records; `+keys` lists INDs that reference a declared key first |
+| `single-runs.json` | 5.1, 5.4, 8 | runtimes, blinded review, opaque names, MEPS proposals, recall on 148 newer repositories with and without traces of AI coding tools (not listed per repository), recognition test of the DM (`[probability, recognised]`) |

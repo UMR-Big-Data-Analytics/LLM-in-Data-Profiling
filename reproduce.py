@@ -2,6 +2,7 @@
 
     python reproduce.py             # everything (about a minute), writes results/reproduced/
     python reproduce.py table3      # one of: table2, table3, table4, table5, figure3, figure4, intervals
+    python reproduce.py side        # numbers that the paper gives only in the text (about a minute)
 
 No API key, no GPU and no schema text is needed. The script uses only the Python standard library.
 """
@@ -16,7 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / 'src'))
+sys.path[:0] = [str(HERE / 'src'), str(HERE)]
 from discovery import complete_discovery  # noqa: E402
 
 REC, OUT = HERE / 'results' / 'recorded', HERE / 'results' / 'reproduced'
@@ -372,6 +373,14 @@ def intervals():
     write('intervals', rows)
 
 
+# ------------------------------------------------------------------ numbers in the text
+def side():
+    from side import values
+    rows = list(values())
+    CHECKS.extend(r[-1] != 'DIFFERS' for r in rows if r[3])
+    write('side', rows, ['section', 'statement', 'recomputed', 'paper', 'result'])
+
+
 # ------------------------------------------------------------------ comparison with the paper
 def check(row, got, want, rows):
     assert set(want) == set(got), (row, set(want) ^ set(got))
@@ -382,14 +391,14 @@ def check(row, got, want, rows):
         rows.append([row, m, f'{got[m]:.3f}', want[m], ok])
 
 
-def write(name, rows):
+def write(name, rows, head=('row', 'method or measure', 'recomputed', 'paper', 'result')):
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f'{name}.csv', 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
-        w.writerow(['row', 'method or measure', 'recomputed', 'paper', 'result'])
+        w.writerow(head)
         w.writerows(rows)
-    bad = [r for r in rows if r[-1] == 'DIFFERS']
-    print(f'{name}: {len(rows) - len(bad)} of {len(rows)} values match the paper', flush=True)
+    bad, n = [r for r in rows if r[-1] == 'DIFFERS'], sum(r[3] != '' for r in rows)
+    print(f'{name}: {n - len(bad)} of {n} values match the paper', flush=True)
     for r in bad:
         print('   ', *r)
 
@@ -397,8 +406,8 @@ def write(name, rows):
 if __name__ == '__main__':
     parts = ('table2', 'table3', 'figure3', 'table4', 'figure4', 'table5', 'intervals')
     todo = sys.argv[1:] or parts
-    if set(todo) - set(parts):
-        sys.exit('choose from: ' + ', '.join(parts))
+    if set(todo) - set(parts) - {'side'}:
+        sys.exit('choose from: ' + ', '.join(parts) + ', side')
     for t in todo:
         globals()[t]()
     print(f'\n{sum(CHECKS)} of {len(CHECKS)} values match. Details: {OUT.relative_to(HERE)}')
